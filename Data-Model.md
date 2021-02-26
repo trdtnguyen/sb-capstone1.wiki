@@ -3,6 +3,14 @@
 * Dimentional tables: Tables built from transforming raw tables. Names include suffix `_dim`.
 * Fact tables: Tables build from transforming raw tables. Names inculde suffix `_fact`.
 
+* How to get metadata of tables:
+
+MySQL keep metadata in `information_schema.TABLES` and update that table during the working time of DBMS.
+
+```
+SELECT table_name AS 'Table', table_rows, avg_row_length, round(((data_length + index_length) / 1024 / 1024), 2) 'Size (MB)'  FROM information_schema.TABLES WHERE table_schema = 'covid19cor';
+```
+
 Table                 | Rows     | Columns | AVG row length | Table size | Period                     | Description
 ----------------------|----------|---------|----------------|------------|----------------------------|-------------
 `covid19_us_raw`      |928,520   | 15      |139             | 123.7 MiB  |2020.01.22 - 2020.11.01     | Raw table for covid19 in the US
